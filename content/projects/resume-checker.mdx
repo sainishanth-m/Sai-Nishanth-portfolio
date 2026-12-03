@@ -1,0 +1,40 @@
+---
+title: "Resume Checker (AI Automation)"
+description: "An AI-powered Telegram bot built with Make.com that automates resume evaluation. It extracts content from Google Docs and delivers professional PDF/Email reports using GPT-5-mini."
+date: "11.2024"
+tech: ["Make.com", "GPT-5-mini", "Telegram Bot API", "Google Docs API", "Regex"]
+cover: "/assets/projects/resume-checker.png"
+---
+
+## Introduction
+
+**Resume Checker** is a sophisticated AI-driven agent that bridges multiple platforms to streamline the recruitment preparation process. The bot allows users to submit a Google Docs link through a Telegram interface, which then triggers a complex back-end automation to extract content, evaluate it against industry standards, and deliver a structured HTML report directly to the user's inbox.
+
+By eliminating manual review friction, job seekers receive instantaneous, objective feedback on formatting, core competencies, and role-specific strengths before submitting applications to competitive positions.
+
+## Core Workflow
+
+1. **User Submission:** Candidates submit a public Google Docs resume link directly to [@My_Resume_Checkerbot](https://t.me/My_Resume_Checkerbot) on Telegram.
+2. **URL Parsing & ID Extraction:** Custom regex expressions isolate the unique Google Document ID in real time.
+3. **Document Fetching:** Securely connects to the Google Docs API to extract raw document contents while preserving section context.
+4. **AI Assessment:** GPT-5-mini evaluates the resume against core competency benchmarks, role alignment, and phrasing impact.
+5. **Multi-Channel Delivery:** Dispatches a structured evaluation summary to Telegram and delivers an exhaustive HTML/PDF report to the candidate's email.
+
+## Technical Architecture & Achievements
+
+### Architected Multi-Scenario Workflows
+Designed four interconnected automation scenarios in **Make.com** for real-time message monitoring, document fetching, error-handling fallbacks, and multi-channel reporting.
+
+### Engineered AI Agent Logic
+Configured a specialized AI Agent using **GPT-5-mini** with custom system prompts to act as a rigorous 'Content Lead Evaluator', assessing clarity, metric-driven achievements, and keyword relevance.
+
+### Advanced Data Extraction
+Implemented custom Regex patterns (`/d/(?<docId>[^/]+)/`) to programmatically extract Document IDs from arbitrary public Google Docs URLs with zero extraction errors.
+
+### Automated Professional Reporting
+Integrated the **Gmail API** to send dynamically generated HTML evaluation reports based on core competency analysis, providing actionable recommendations for improvement.
+
+### Seamless API Integration
+Successfully connected **Telegram Webhooks** with **Google Workspace** and **OpenAI** services for a zero-latency, highly responsive user experience.
+
+[Try the Telegram Bot](https://t.me/My_Resume_Checkerbot) · [View Make.com Scenario](https://eu1.make.com/public/shared-scenario/d6KWpRuCf7a/telegram-watch-updates)
