@@ -12,10 +12,16 @@ type VisitorData = {
 
 let memoryCount: number | null = null;
 
+function getRedisConfig(): { url: string; token: string } | null {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  return url && token ? { url, token } : null;
+}
+
 function hasRedisConfig() {
-  return Boolean(
-    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
-  );
+  return Boolean(getRedisConfig());
 }
 
 const DEFAULT_BASELINE = 126;
@@ -30,8 +36,7 @@ async function ensureRedisBaseline(url: string, token: string): Promise<void> {
 }
 
 async function redisGet(): Promise<number> {
-  const url = process.env.UPSTASH_REDIS_REST_URL!;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN!;
+  const { url, token } = getRedisConfig()!;
 
   const res = await fetch(`${url}/get/${REDIS_KEY}`, {
     headers: { Authorization: `Bearer ${token}` },
@@ -52,8 +57,7 @@ async function redisGet(): Promise<number> {
 }
 
 async function redisIncr(): Promise<number> {
-  const url = process.env.UPSTASH_REDIS_REST_URL!;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN!;
+  const { url, token } = getRedisConfig()!;
 
   await ensureRedisBaseline(url, token);
 
