@@ -18,6 +18,17 @@ function hasRedisConfig() {
   );
 }
 
+const DEFAULT_BASELINE = 126;
+
+async function ensureRedisBaseline(url: string, token: string): Promise<void> {
+  const bundledCount = await readJsonCount(DATA_PATH);
+  const baseline = bundledCount ?? DEFAULT_BASELINE;
+  await fetch(`${url}/setnx/${REDIS_KEY}/${baseline}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+}
+
 async function redisGet(): Promise<number> {
   const url = process.env.UPSTASH_REDIS_REST_URL!;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN!;
@@ -32,12 +43,19 @@ async function redisGet(): Promise<number> {
   }
 
   const data = (await res.json()) as { result: string | null };
-  return data.result ? Number(data.result) : 0;
+  if (data.result === null) {
+    await ensureRedisBaseline(url, token);
+    const bundledCount = await readJsonCount(DATA_PATH);
+    return bundledCount ?? DEFAULT_BASELINE;
+  }
+  return Number(data.result);
 }
 
 async function redisIncr(): Promise<number> {
   const url = process.env.UPSTASH_REDIS_REST_URL!;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN!;
+
+  await ensureRedisBaseline(url, token);
 
   const res = await fetch(`${url}/incr/${REDIS_KEY}`, {
     headers: { Authorization: `Bearer ${token}` },
