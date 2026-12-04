@@ -131,6 +131,16 @@
     if (!loadedFromStorage && curScript && curScript.dataset.spawnX && curScript.dataset.spawnY) {
       nekoPosX = Number(curScript.dataset.spawnX);
       nekoPosY = Number(curScript.dataset.spawnY);
+      if (window.innerWidth < 640) {
+        const themeBtn = document.querySelector('header button[aria-label="Toggle theme"]');
+        if (themeBtn) {
+          const rect = themeBtn.getBoundingClientRect();
+          nekoPosX = Math.max(80, Math.round(rect.left - 24));
+          nekoPosY = Math.round(rect.top + rect.height / 2);
+        } else {
+          nekoPosX = Math.max(80, window.innerWidth - 76);
+        }
+      }
       mousePosX = nekoPosX;
       mousePosY = nekoPosY;
     }
