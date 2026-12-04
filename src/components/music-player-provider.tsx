@@ -120,6 +120,12 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+  }, [playableSource]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
     if (!audio || !playableSource) return;
 
     if (isPlayingOnSite) {
