@@ -10,6 +10,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/meta";
 import { PersonJsonLd } from "@/components/person-json-ld";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { MusicPlayerProvider } from "@/components/music-player-provider";
+import { FloatingMusicButton } from "@/components/floating-music-button";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -44,16 +46,19 @@ export default function RootLayout({
         <PersonJsonLd />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <TooltipProvider>
-            <div className="relative flex min-h-screen flex-col bg-green-grid">
-              <SiteHeader />
-              <main className="page-content flex-1">{children}</main>
-              <ScrollReveal />
-              <SiteFooter />
-              <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60px] bg-gradient-to-t from-background/80 to-transparent [mask-image:linear-gradient(to_top,black_50%,transparent)]" />
-              <CommandMenu />
-              <CursorPet />
-            </div>
-            <Analytics />
+            <MusicPlayerProvider>
+              <div className="relative flex min-h-screen flex-col bg-green-grid">
+                <SiteHeader />
+                <main className="page-content flex-1">{children}</main>
+                <ScrollReveal />
+                <SiteFooter />
+                <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60px] bg-gradient-to-t from-background/80 to-transparent [mask-image:linear-gradient(to_top,black_50%,transparent)]" />
+                <CommandMenu />
+                <CursorPet />
+                <FloatingMusicButton />
+              </div>
+              <Analytics />
+            </MusicPlayerProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>
