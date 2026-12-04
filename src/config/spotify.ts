@@ -22,8 +22,7 @@ export const favoriteTracks: FavoriteTrack[] = [
     album: "Kala",
     albumArt: "/assets/apocalypse-cover.jpg",
     songUrl: "https://open.spotify.com/track/1ixbwbeBi5tyNeW753rE2H",
-    audioSrc:
-      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/04/57/50045746-8a47-7f5f-d0a0-e786775098a5/mzaf_10689481083803122370.plus.aac.p.m4a",
+    audioSrc: "/assets/Paper%20Planes.mp3",
   },
   {
     title: "Stayin' Alive",
