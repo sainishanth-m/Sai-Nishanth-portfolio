@@ -56,7 +56,8 @@ export default function ResumePage() {
           <iframe
             src={resumeConfig.embedUrl}
             title={`${siteConfig.name} resume`}
-            className="aspect-[3/4] w-full min-h-[70vh] bg-muted sm:aspect-auto sm:min-h-[85vh]"
+            allow="autoplay"
+            className="h-[75vh] w-full border-0 bg-muted sm:h-[85vh]"
           />
         </LiquidGlassCard>
       </Container>
