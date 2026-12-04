@@ -4,7 +4,7 @@ Personal professional portfolio for **Sai Nishanth**, AI Engineer & Full Stack D
 
 ![Portfolio preview](./public/assets/readme-preview.png)
 
-**Live Demo:** [https://sai-nishanth-portfolio.vercel.app/](https://sai-nishanth-portfolio.vercel.app/) · **GitHub:** [github.com/sainishanth-m](https://github.com/sainishanth-m) · **LinkedIn:** [linkedin.com/in/sainishanth-m](https://www.linkedin.com/in/sainishanth-m/)
+**Live Demo:** [https://sainishanth.online](https://sainishanth.online) · **GitHub:** [github.com/sainishanth-m](https://github.com/sainishanth-m) · **LinkedIn:** [linkedin.com/in/sainishanth-m](https://www.linkedin.com/in/sainishanth-m/)
 
 ---
 
