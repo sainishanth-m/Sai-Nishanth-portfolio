@@ -7,7 +7,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://example.com"),
+      : "https://sai-nishanth-portfolio.vercel.app"),
   githubUsername: "sainishanth-m",
   twitterHandle: "@sainishanth",
   initials: "SN",

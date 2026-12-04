@@ -4,7 +4,7 @@ Personal professional portfolio for **Sai Nishanth**, AI Engineer & Full Stack D
 
 ![Portfolio preview](./public/assets/readme-preview.png)
 
-**Live Demo:** [https://example.com](https://example.com) · **GitHub:** [github.com/sainishanth-m](https://github.com/sainishanth-m) · **LinkedIn:** [linkedin.com/in/sainishanth-m](https://www.linkedin.com/in/sainishanth-m/)
+**Live Demo:** [https://sai-nishanth-portfolio.vercel.app/](https://sai-nishanth-portfolio.vercel.app/) · **GitHub:** [github.com/sainishanth-m](https://github.com/sainishanth-m) · **LinkedIn:** [linkedin.com/in/sainishanth-m](https://www.linkedin.com/in/sainishanth-m/)
 
 ---
 
@@ -49,8 +49,8 @@ Personal professional portfolio for **Sai Nishanth**, AI Engineer & Full Stack D
 
 ```bash
 # Clone the repository
-git clone https://github.com/example/portfolio.git
-cd portfolio
+git clone https://github.com/sainishanth-m/Sai-Nishanth-portfolio.git
+cd Sai-Nishanth-portfolio
 
 # Install dependencies
 npm install
