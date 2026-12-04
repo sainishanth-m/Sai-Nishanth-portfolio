@@ -1,12 +1,16 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 
 const DATA_PATH = path.join(process.cwd(), "data", "visitors.json");
+const TMP_DATA_PATH = path.join(os.tmpdir(), "portfolio-visitors.json");
 const REDIS_KEY = "portfolio-visitors";
 
 type VisitorData = {
   count: number;
 };
+
+let memoryCount: number | null = null;
 
 function hasRedisConfig() {
   return Boolean(
@@ -48,18 +52,39 @@ async function redisIncr(): Promise<number> {
   return data.result;
 }
 
-async function readFileData(): Promise<VisitorData> {
+async function readJsonCount(filePath: string): Promise<number | null> {
   try {
-    const raw = await fs.readFile(DATA_PATH, "utf8");
-    return JSON.parse(raw) as VisitorData;
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw) as Partial<VisitorData>;
+    return typeof parsed.count === "number" ? parsed.count : null;
   } catch {
-    return { count: 0 };
+    return null;
   }
 }
 
+async function readFileData(): Promise<VisitorData> {
+  const tmpCount = await readJsonCount(TMP_DATA_PATH);
+  const bundledCount = await readJsonCount(DATA_PATH);
+  const baseCount = Math.max(tmpCount ?? 0, bundledCount ?? 0, memoryCount ?? 0);
+  memoryCount = baseCount;
+  return { count: baseCount };
+}
+
 async function writeFileData(data: VisitorData) {
-  await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
-  await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2));
+  memoryCount = data.count;
+  const payload = JSON.stringify(data, null, 2);
+
+  try {
+    await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
+    await fs.writeFile(DATA_PATH, payload);
+  } catch {
+    // Fallback to OS temp dir on read-only serverless filesystems (e.g. Vercel)
+    try {
+      await fs.writeFile(TMP_DATA_PATH, payload);
+    } catch {
+      // Keep in-memory count if filesystem writes are unavailable
+    }
+  }
 }
 
 export async function getVisitorCount() {

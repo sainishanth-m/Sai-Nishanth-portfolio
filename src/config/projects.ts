@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "A full-stack Medallion Architecture (Bronze → Silver → Gold) data lakehouse and Retrieval-Augmented Generation (RAG) workspace that turns unstructured logs, telemetry, JSON, and PDFs into 384-dimensional vector indices and grounded, cited answers.",
     tech: ["React", "Vite", "Palantir Blueprint", "FastAPI", "Python", "Apache Parquet", "Delta Lake", "NumPy", "Google Gemini"],
     href: "https://github.com/sainishanth-m/Chat-with-PDF-Enterprise-AI-Lakehouse-Pipeline",
-    website: "https://enterprise-ai-lakehouse-6f84nk8vz-sai-nishanths-projects.vercel.app/",
+    website: "https://enterprise-ai-lakehouse.vercel.app/",
     featured: true,
     cover: "/assets/projects/enterprise-ai-lakehouse.png",
     gradient: "from-amber-500/20 via-orange-500/15 to-yellow-500/20",
