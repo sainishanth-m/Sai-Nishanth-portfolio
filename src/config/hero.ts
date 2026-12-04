@@ -8,7 +8,7 @@ export const heroConfig = {
   avatarSmile: "/assets/avatar-smile.png",
   headerImage: "/assets/header-cover.jpg?v=2",
   timezone: "Asia/Kolkata",
-  location: "Hyderabad, India",
+  location: "Vijayawada, India",
 };
 
 export const socialLinks = [

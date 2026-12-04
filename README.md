@@ -1,6 +1,6 @@
 # Sai Nishanth — Developer Portfolio
 
-Personal professional portfolio for **Sai Nishanth**, AI Engineer & Full Stack Developer based in Hyderabad, India. Built with Next.js 15, React 19, TypeScript, Tailwind CSS v4, and MDX. Features a clean modern design, high performance, interactive animations, and a centralized configuration architecture.
+Personal professional portfolio for **Sai Nishanth**, AI Engineer & Full Stack Developer based in Vijayawada, India. Built with Next.js 15, React 19, TypeScript, Tailwind CSS v4, and MDX. Features a clean modern design, high performance, interactive animations, and a centralized configuration architecture.
 
 ![Portfolio preview](./public/assets/readme-preview.png)
 

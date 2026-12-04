@@ -19,7 +19,7 @@ export function PersonJsonLd() {
     email: heroConfig.email,
     address: {
       "@type": "PostalAddress",
-      addressLocality: locality || "Hyderabad",
+      addressLocality: locality || "Vijayawada",
       addressCountry: country === "India" ? "IN" : country || "IN",
     },
     sameAs: profileLinks,
