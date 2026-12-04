@@ -44,7 +44,6 @@ export default async function ProjectDetailPage({
 
   const title = post?.title ?? project?.title ?? "";
   const description = post?.description ?? project?.description ?? "";
-  const date = post?.date ?? project?.date ?? "";
   const cover = post?.cover ?? project?.cover;
   const tech = post?.tech ?? project?.tech ?? [];
   const repoHref = project?.href;
@@ -56,8 +55,7 @@ export default async function ProjectDetailPage({
         <Link href="/projects" className="text-sm text-secondary hover:text-primary">
           ← Back to projects
         </Link>
-        <p className="mt-4 font-mono text-xs text-muted-foreground">{date}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">{title}</h1>
+        <h1 className="mt-4 text-3xl font-bold tracking-tight">{title}</h1>
         <p className="mt-3 text-secondary">{description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {websiteHref && (
