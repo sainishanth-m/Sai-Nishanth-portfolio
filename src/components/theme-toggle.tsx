@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { playThemeClickSound } from "@/lib/theme-click-sound";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,34 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const toggleTheme = () => {
     playThemeClickSound();
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const applyTheme = () => {
+      flushSync(() => {
+        setTheme(next);
+      });
+      root.classList.toggle("dark", next === "dark");
+    };
+
+    if (
+      typeof document.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      root.classList.add(
+        "theme-revealing",
+        next === "dark" ? "theme-reveal-down" : "theme-reveal-up",
+      );
+      const transition = document.startViewTransition(applyTheme);
+      void transition.finished.finally(() => {
+        root.classList.remove(
+          "theme-revealing",
+          "theme-reveal-down",
+          "theme-reveal-up",
+        );
+      });
+    } else {
+      applyTheme();
+    }
   };
 
   if (!mounted) {
