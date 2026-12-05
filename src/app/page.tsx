@@ -4,6 +4,7 @@ import { LazyTechStack } from "@/components/landing/lazy-tech-stack";
 import { FeaturedExperienceSection } from "@/components/landing/featured-experience-section";
 import { FeaturedProjects } from "@/components/landing/featured-projects";
 import { GitHubContributions } from "@/components/landing/github-contributions";
+import { LeetCodeActivity } from "@/components/landing/leetcode-activity";
 import { QuoteVisitorCard } from "@/components/landing/quote-visitor-card";
 import { siteConfig } from "@/config/meta";
 import { createPageMetadata } from "@/lib/metadata";
@@ -23,6 +24,9 @@ export default function HomePage() {
       <FeaturedProjects />
       <Suspense fallback={<div className="mx-auto h-52 max-w-3xl rounded-xl bg-muted/40" aria-label="Loading GitHub activity" />}>
         <GitHubContributions />
+      </Suspense>
+      <Suspense fallback={<div className="mx-auto h-52 max-w-3xl rounded-xl bg-muted/40" aria-label="Loading LeetCode activity" />}>
+        <LeetCodeActivity />
       </Suspense>
       <QuoteVisitorCard />
     </div>

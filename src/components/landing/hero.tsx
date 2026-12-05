@@ -18,6 +18,7 @@ import { Container } from "@/components/container";
 import { RotatingTitle } from "@/components/landing/rotating-title";
 import { SpotifyLastPlayed } from "@/components/landing/spotify-last-played";
 import { TimezoneWidget } from "@/components/landing/timezone-widget";
+import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { heroConfig, socialLinks } from "@/config/hero";
 
@@ -25,6 +26,7 @@ const iconMap = {
   x: XLogo,
   linkedin: LinkedinLogo,
   github: GithubLogo,
+  leetcode: LeetCodeIcon,
   instagram: InstagramLogo,
   medium: MediumLogo,
   mail: EnvelopeSimple,

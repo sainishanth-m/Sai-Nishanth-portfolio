@@ -9,9 +9,11 @@ import { Container } from "@/components/container";
 import { siteConfig } from "@/config/meta";
 import { socialLinks } from "@/config/hero";
 import { GitHubButton } from "@/components/ui/github-button";
+import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 
 const iconMap = {
   github: GithubLogo,
+  leetcode: LeetCodeIcon,
   linkedin: LinkedinLogo,
   instagram: InstagramLogo,
   mail: EnvelopeSimple,

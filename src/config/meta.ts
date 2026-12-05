@@ -6,6 +6,7 @@ export const siteConfig = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL || "https://sainishanth.online",
   githubUsername: "sainishanth-m",
+  leetcodeUsername: "sainishanth_m",
   twitterHandle: "@sainishanth",
   initials: "SN",
   ogImage: "/assets/og-image.jpg",

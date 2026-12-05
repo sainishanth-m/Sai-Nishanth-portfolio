@@ -18,6 +18,11 @@ export const socialLinks = [
     icon: "github" as const,
   },
   {
+    name: "LeetCode",
+    href: "https://leetcode.com/u/sainishanth_m/",
+    icon: "leetcode" as const,
+  },
+  {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/sainishanth-m/",
     icon: "linkedin" as const,

@@ -9,6 +9,7 @@ import {
 import { Container } from "@/components/container";
 import { HighlightedText } from "@/components/highlighted-text";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
+import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 import { aboutConfig } from "@/config/about";
 import { createPageMetadata, pageTitle } from "@/lib/metadata";
 
@@ -16,6 +17,7 @@ const connectIconMap = {
   mail: EnvelopeSimple,
   x: XLogo,
   github: GithubLogo,
+  leetcode: LeetCodeIcon,
   linkedin: LinkedinLogo,
   instagram: InstagramLogo,
 };
