@@ -503,6 +503,56 @@ main [data-scroll-section] {
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal-pending { opacity: 1; transform: none; }
   .scroll-reveal-visible { animation: none; }
+  [style*="doodle-blink"] { animation: none !important; }
+}
+
+@property --mask-from {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.dotted-underline {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--mask-from, 0%),
+    #000 var(--mask-from, 0%),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--mask-from, 0%),
+    #000 var(--mask-from, 0%),
+    #000 100%
+  );
+  transition: --mask-from 0.4s ease;
+}
+
+.group:hover .dotted-underline {
+  --mask-from: 0%;
+}
+
+@keyframes doodle-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes doodle-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
 }
 
 @media print {

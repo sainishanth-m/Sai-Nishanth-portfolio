@@ -9,6 +9,7 @@ import { Container } from "@/components/container";
 import { siteConfig } from "@/config/meta";
 import { socialLinks } from "@/config/hero";
 import { GitHubButton } from "@/components/ui/github-button";
+import { LinkPreview } from "@/components/link-preview";
 import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 
 const iconMap = {
@@ -38,7 +39,22 @@ export function SiteFooter() {
           <div className="flex items-center gap-2">
             {externalSocials.map((link) => {
               const Icon = iconMap[link.icon as keyof typeof iconMap] ?? EnvelopeSimple;
-              const external = link.href.startsWith("http") || link.href.startsWith("mailto:");
+              const isWebUrl = link.href.startsWith("http");
+              const external = isWebUrl || link.href.startsWith("mailto:");
+
+              if (isWebUrl) {
+                return (
+                  <LinkPreview
+                    key={link.name}
+                    url={link.href}
+                    underline={false}
+                    className="flex size-9 items-center justify-center rounded-lg border border-border text-secondary transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <Icon className="size-5" aria-label={link.name} />
+                  </LinkPreview>
+                );
+              }
+
               return (
                 <Link
                   key={link.name}

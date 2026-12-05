@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { Container } from "@/components/container";
+import { LinkPreview } from "@/components/link-preview";
 import { SectionHeading } from "@/components/section-heading";
 import { groupContributionsByWeek, type ContributionDay } from "@/lib/github";
 import { cn } from "@/lib/utils";
@@ -137,14 +137,12 @@ export function ActivityHeatmap({
           </div>
         </div>
 
-        <Link
-          href={profileHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-block text-[11px] text-secondary transition-colors hover:text-foreground"
+        <LinkPreview
+          url={profileHref}
+          className="mt-2 inline-block text-[11px] text-secondary hover:text-foreground"
         >
           {profileLabel}
-        </Link>
+        </LinkPreview>
       </div>
     </Container>
   );

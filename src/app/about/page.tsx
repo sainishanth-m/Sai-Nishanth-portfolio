@@ -9,6 +9,7 @@ import {
 import { Container } from "@/components/container";
 import { HighlightedText } from "@/components/highlighted-text";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
+import { LinkPreview } from "@/components/link-preview";
 import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 import { aboutConfig } from "@/config/about";
 import { createPageMetadata, pageTitle } from "@/lib/metadata";
@@ -141,8 +142,21 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-2 pt-1">
             {aboutConfig.connectLinks.map((link) => {
               const Icon = connectIconMap[link.icon];
-              const external =
-                link.href.startsWith("http") || link.href.startsWith("mailto:");
+              const isWebUrl = link.href.startsWith("http");
+              const external = isWebUrl || link.href.startsWith("mailto:");
+
+              if (isWebUrl) {
+                return (
+                  <LinkPreview
+                    key={link.name}
+                    url={link.href}
+                    underline={false}
+                    className="flex size-10 items-center justify-center rounded-xl border border-border text-secondary transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <Icon className="size-5" aria-label={link.name} />
+                  </LinkPreview>
+                );
+              }
 
               return (
                 <Link

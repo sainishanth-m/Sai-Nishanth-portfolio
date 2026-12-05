@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
+import { LinkPreview } from "@/components/link-preview";
 import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 import type { LeetCodeStats } from "@/lib/leetcode";
 import { cn } from "@/lib/utils";
@@ -254,14 +255,12 @@ export function LeetCodeStatsView({
 
       {/* Footer */}
       <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-secondary">
-        <Link
-          href={profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono transition-colors hover:text-foreground"
+        <LinkPreview
+          url={profileUrl}
+          className="font-mono text-secondary hover:text-foreground"
         >
           @{username}
-        </Link>
+        </LinkPreview>
         <span>One problem at a time</span>
       </div>
     </div>

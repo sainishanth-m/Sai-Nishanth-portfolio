@@ -18,6 +18,7 @@ import { Container } from "@/components/container";
 import { RotatingTitle } from "@/components/landing/rotating-title";
 import { SpotifyLastPlayed } from "@/components/landing/spotify-last-played";
 import { TimezoneWidget } from "@/components/landing/timezone-widget";
+import { LinkPreview } from "@/components/link-preview";
 import { LeetCodeIcon } from "@/components/ui/leetcode-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { heroConfig, socialLinks } from "@/config/hero";
@@ -98,7 +99,21 @@ export function Hero() {
         <div className="flex flex-wrap gap-0.5">
           {socialLinks.map((link) => {
             const Icon = iconMap[link.icon as keyof typeof iconMap] ?? FileText;
-            const external = link.href.startsWith("http") || link.href.startsWith("mailto:");
+            const isWebUrl = link.href.startsWith("http");
+            const external = isWebUrl || link.href.startsWith("mailto:");
+
+            if (isWebUrl) {
+              return (
+                <LinkPreview
+                  key={link.name}
+                  url={link.href}
+                  underline={false}
+                  className="flex items-center gap-2 p-1 text-secondary transition-colors hover:text-foreground"
+                >
+                  <Icon className="size-5" aria-label={link.name} />
+                </LinkPreview>
+              );
+            }
 
             return (
               <Tooltip key={link.name} delayDuration={0}>
