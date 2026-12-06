@@ -139,6 +139,7 @@ export function ActivityHeatmap({
 
         <LinkPreview
           url={profileHref}
+          underline={false}
           className="mt-2 inline-block text-[11px] text-secondary hover:text-foreground"
         >
           {profileLabel}

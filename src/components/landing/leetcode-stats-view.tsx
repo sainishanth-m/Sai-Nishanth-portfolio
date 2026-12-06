@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { LinkPreview } from "@/components/link-preview";
@@ -10,7 +10,22 @@ import { cn } from "@/lib/utils";
 
 const RING_RADIUS = 58;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const SEGMENT_GAP = 12;
+const SEGMENT_GAP = 9;
+const TOTAL_DURATION_MS = 1800;
+
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function windowProgress(
+  elapsedMs: number,
+  delayMs: number,
+  durationMs: number,
+): number {
+  if (elapsedMs <= delayMs) return 0;
+  const raw = Math.min(1, (elapsedMs - delayMs) / durationMs);
+  return easeOutCubic(raw);
+}
 
 type DifficultyKey = "Easy" | "Medium" | "Hard";
 
@@ -25,13 +40,75 @@ export function LeetCodeStatsView({
   username,
   profileUrl,
 }: LeetCodeStatsViewProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const hasTriggeredRef = useRef(false);
+  const [elapsedMs, setElapsedMs] = useState(0);
   const [hovered, setHovered] = useState<DifficultyKey | null>(null);
   const [ringHovered, setRingHovered] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      hasTriggeredRef.current = true;
+      setElapsedMs(TOTAL_DURATION_MS);
+      return;
+    }
+
+    let rafId = 0;
+
+    const startAnimation = () => {
+      if (hasTriggeredRef.current) return;
+      hasTriggeredRef.current = true;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        if (elapsed >= TOTAL_DURATION_MS) {
+          setElapsedMs(TOTAL_DURATION_MS);
+          return;
+        }
+        setElapsedMs(elapsed);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            startAnimation();
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const ringProgress = windowProgress(elapsedMs, 0, 1600);
 
   const rows: {
     label: DifficultyKey;
     solved: number;
     total: number;
+    delayMs: number;
+    durationMs: number;
     dotClass: string;
     barClass: string;
     strokeClass: string;
@@ -40,6 +117,8 @@ export function LeetCodeStatsView({
       label: "Easy",
       solved: data.solved.easy,
       total: data.totals.easy,
+      delayMs: 150,
+      durationMs: 1300,
       dotClass: "bg-foreground",
       barClass: "bg-foreground",
       strokeClass: "text-foreground",
@@ -48,6 +127,8 @@ export function LeetCodeStatsView({
       label: "Medium",
       solved: data.solved.medium,
       total: data.totals.medium,
+      delayMs: 350,
+      durationMs: 1300,
       dotClass: "bg-foreground/60",
       barClass: "bg-foreground/60",
       strokeClass: "text-foreground/60",
@@ -56,6 +137,8 @@ export function LeetCodeStatsView({
       label: "Hard",
       solved: data.solved.hard,
       total: data.totals.hard,
+      delayMs: 550,
+      durationMs: 1250,
       dotClass: "bg-foreground/35",
       barClass: "bg-foreground/35",
       strokeClass: "text-foreground/35",
@@ -70,7 +153,8 @@ export function LeetCodeStatsView({
   const ringSegments = activeSegments.map((seg) => {
     const rawLength =
       totalSolved > 0 ? (seg.solved / totalSolved) * RING_CIRCUMFERENCE : 0;
-    const dashLength = Math.max(2, rawLength - gap);
+    const targetDashLength = Math.max(2, rawLength - gap);
+    const dashLength = targetDashLength * ringProgress;
     const dashOffset = -(accumulated + gap / 2);
     accumulated += rawLength;
 
@@ -85,7 +169,13 @@ export function LeetCodeStatsView({
     ? rows.find((r) => r.label === hovered) ?? null
     : null;
 
-  const centerValue = hoveredRow ? hoveredRow.solved : totalSolved;
+  const animatedTotal = Math.round(totalSolved * ringProgress);
+  const centerValue = hoveredRow
+    ? Math.round(
+        hoveredRow.solved *
+          windowProgress(elapsedMs, hoveredRow.delayMs, hoveredRow.durationMs),
+      )
+    : animatedTotal;
   const centerLabel = hoveredRow
     ? `${hoveredRow.label} · ${
         totalSolved > 0
@@ -95,7 +185,7 @@ export function LeetCodeStatsView({
     : "Problems solved";
 
   return (
-    <div className="animate-in-up-on-view">
+    <div ref={containerRef} className="animate-in-up-on-view">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -148,7 +238,7 @@ export function LeetCodeStatsView({
               r={RING_RADIUS}
               fill="none"
               stroke="currentColor"
-              strokeWidth="8"
+              strokeWidth="5"
               className="text-foreground/10 transition-colors duration-300"
             />
             {ringSegments.map((seg) => {
@@ -162,12 +252,15 @@ export function LeetCodeStatsView({
                   r={RING_RADIUS}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={isSegHovered ? 11 : ringHovered ? 9 : 8}
+                  strokeWidth={isSegHovered ? 7.5 : ringHovered ? 6 : 5}
                   strokeLinecap="round"
                   strokeDasharray={`${seg.dashLength} ${RING_CIRCUMFERENCE}`}
                   strokeDashoffset={seg.dashOffset}
                   onMouseEnter={() => setHovered(seg.label)}
                   onMouseLeave={() => setHovered(null)}
+                  style={{
+                    opacity: ringProgress > 0.01 ? 1 : 0,
+                  }}
                   className={cn(
                     seg.strokeClass,
                     "cursor-pointer transition-all duration-300 ease-out",
@@ -181,10 +274,10 @@ export function LeetCodeStatsView({
           </svg>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center transition-transform duration-300 ease-out">
-            <span className="text-4xl font-bold tracking-tight text-foreground tabular-nums transition-all duration-200">
+            <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums transition-all duration-200">
               {centerValue.toLocaleString()}
             </span>
-            <span className="mt-1 text-xs text-secondary transition-all duration-200">
+            <span className="mt-0.5 text-[11px] text-secondary transition-all duration-200">
               {centerLabel}
             </span>
           </div>
@@ -193,10 +286,13 @@ export function LeetCodeStatsView({
         {/* Progress Bars */}
         <div className="w-full flex-1 space-y-4">
           {rows.map((row) => {
-            const pct =
+            const p = windowProgress(elapsedMs, row.delayMs, row.durationMs);
+            const animatedSolved = Math.round(row.solved * p);
+            const targetPct =
               row.total > 0
                 ? Math.min(100, Math.max(1.5, (row.solved / row.total) * 100))
                 : 0;
+            const currentPct = row.solved > 0 ? targetPct * p : 0;
             const isRowHovered = hovered === row.label;
             const isDimmed = hovered !== null && !isRowHovered;
 
@@ -230,7 +326,7 @@ export function LeetCodeStatsView({
                   </div>
                   <div className="font-mono tabular-nums">
                     <span className="font-medium text-foreground">
-                      {row.solved.toLocaleString()}
+                      {animatedSolved.toLocaleString()}
                     </span>
                     <span className="text-secondary">
                       {" "}
@@ -240,11 +336,8 @@ export function LeetCodeStatsView({
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
                   <div
-                    className={cn(
-                      "h-full rounded-full transition-all duration-300 ease-out",
-                      row.barClass,
-                    )}
-                    style={{ width: `${row.solved > 0 ? pct : 0}%` }}
+                    className={cn("h-full rounded-full", row.barClass)}
+                    style={{ width: `${currentPct}%` }}
                   />
                 </div>
               </div>
@@ -257,6 +350,9 @@ export function LeetCodeStatsView({
       <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-secondary">
         <LinkPreview
           url={profileUrl}
+          isStatic
+          imageSrc="/assets/previews/leetcode.png"
+          underline={false}
           className="font-mono text-secondary hover:text-foreground"
         >
           @{username}

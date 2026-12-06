@@ -39,10 +39,9 @@ type LinkPreviewProps = {
   quality?: number;
   layout?: string;
   underline?: boolean;
-} & (
-  | { isStatic: true; imageSrc: string }
-  | { isStatic?: false; imageSrc?: never }
-);
+  isStatic?: boolean;
+  imageSrc?: string;
+};
 
 export const LinkPreview = ({
   children,

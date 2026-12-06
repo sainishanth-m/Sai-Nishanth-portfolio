@@ -103,11 +103,15 @@ export function Hero() {
             const external = isWebUrl || link.href.startsWith("mailto:");
 
             if (isWebUrl) {
+              const previewImage =
+                "previewImage" in link ? link.previewImage : undefined;
               return (
                 <LinkPreview
                   key={link.name}
                   url={link.href}
                   underline={false}
+                  isStatic={Boolean(previewImage)}
+                  imageSrc={previewImage}
                   className="flex items-center gap-2 p-1 text-secondary transition-colors hover:text-foreground"
                 >
                   <Icon className="size-5" aria-label={link.name} />

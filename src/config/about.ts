@@ -78,11 +78,13 @@ export const aboutConfig = {
       name: "LeetCode",
       href: "https://leetcode.com/u/sainishanth_m/",
       icon: "leetcode" as const,
+      previewImage: "/assets/previews/leetcode.png",
     },
     {
       name: "LinkedIn",
       href: "https://www.linkedin.com/in/sainishanth-m/",
       icon: "linkedin" as const,
+      previewImage: "/assets/previews/linkedin.jpg",
     },
   ],
 };
