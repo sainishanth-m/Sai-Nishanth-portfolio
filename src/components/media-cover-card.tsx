@@ -9,26 +9,19 @@ export function MediaCoverCard({
   title,
   subtitle,
   cover,
+  variant = "glass",
   className,
 }: {
   title: string;
   subtitle?: string;
   cover: string;
+  variant?: "glass" | "poster";
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
-  return (
-    <LiquidGlassCard
-      glowIntensity="sm"
-      shadowIntensity="sm"
-      borderRadius="20px"
-      blurIntensity="sm"
-      className={cn(
-        "group relative aspect-[2/3]",
-        className,
-      )}
-    >
+  const inner = (
+    <>
       {!failed ? (
         <Image
           src={cover}
@@ -54,6 +47,34 @@ export function MediaCoverCard({
           <p className="mt-0.5 text-xs leading-snug text-white/75">{subtitle}</p>
         )}
       </div>
+    </>
+  );
+
+  if (variant === "poster") {
+    return (
+      <div
+        className={cn(
+          "group relative aspect-[2/3] overflow-hidden rounded-lg border border-foreground/15 bg-muted shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-md",
+          className,
+        )}
+      >
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <LiquidGlassCard
+      glowIntensity="sm"
+      shadowIntensity="sm"
+      borderRadius="20px"
+      blurIntensity="sm"
+      className={cn(
+        "group relative aspect-[2/3]",
+        className,
+      )}
+    >
+      {inner}
     </LiquidGlassCard>
   );
 }

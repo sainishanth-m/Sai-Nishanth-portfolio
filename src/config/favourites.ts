@@ -206,8 +206,8 @@ export const favouriteMovies: Favourite[] = [
   },
   {
     title: "Tony",
-    cover: "/assets/favourites/tony.jpg",
-    year: "2013",
+    cover: "/assets/favourites/tony-2026.jpg",
+    year: "2026",
     kind: "Film",
   },
   {

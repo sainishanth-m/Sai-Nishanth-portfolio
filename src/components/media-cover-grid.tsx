@@ -1,13 +1,17 @@
 import { MediaCoverCard } from "@/components/media-cover-card";
 import { cn } from "@/lib/utils";
 
-export function MediaCoverGrid({
+export function MediaCoverGrid<
+  T extends { title: string; cover: string; author?: string; subtitle?: string },
+>({
   items,
   getSubtitle,
+  variant = "glass",
   className,
 }: {
-  items: { title: string; cover: string; author?: string }[];
-  getSubtitle?: (item: { title: string; cover: string; author?: string }) => string | undefined;
+  items: T[];
+  getSubtitle?: (item: T) => string | undefined;
+  variant?: "glass" | "poster";
   className?: string;
 }) {
   return (
@@ -21,8 +25,9 @@ export function MediaCoverGrid({
         <MediaCoverCard
           key={item.title}
           title={item.title}
-          subtitle={getSubtitle?.(item) ?? item.author}
+          subtitle={getSubtitle?.(item) ?? item.subtitle ?? item.author}
           cover={item.cover}
+          variant={variant}
         />
       ))}
     </div>

@@ -27,14 +27,26 @@ export default function FavouritesPage() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-secondary">
             Movies
           </h2>
-          <MediaCoverGrid items={favouriteMovies} />
+          <MediaCoverGrid
+            items={favouriteMovies}
+            variant="poster"
+            getSubtitle={(item) =>
+              [item.year, item.kind].filter(Boolean).join(" · ") || undefined
+            }
+          />
         </div>
 
         <div className="space-y-4">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-secondary">
             Series
           </h2>
-          <MediaCoverGrid items={favouriteSeries} />
+          <MediaCoverGrid
+            items={favouriteSeries}
+            variant="poster"
+            getSubtitle={(item) =>
+              [item.year, item.kind].filter(Boolean).join(" · ") || undefined
+            }
+          />
         </div>
       </Container>
     </div>
