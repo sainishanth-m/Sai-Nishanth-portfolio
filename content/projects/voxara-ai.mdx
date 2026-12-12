@@ -1,23 +1,89 @@
 ---
 title: "VOXARA.AI"
-description: "A voice-first multilingual adaptive RAG engine for English, Hindi, Marathi, and code-mixed speech with parallel hybrid retrieval, cross-encoder reranking, and strict grounding verification."
+description: "A voice-enabled multilingual adaptive RAG engine that turns spoken and typed questions into cited, grounded answers."
 date: "12.2024"
-tech: ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "Google Gemini", "BM25"]
+tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "BM25", "Sarvam AI", "Google Gemini", "FlashRank"]
 cover: "/assets/projects/voxara-ai.png"
 ---
 
-## Overview
+## Introduction
 
-**VOXARA.AI** is a voice-first multilingual adaptive Retrieval-Augmented Generation (RAG) engine built for English, Hindi, Marathi, and code-mixed speech (such as Hinglish and Marathi-English). It decouples offline ingestion from low-latency online query routing, combining parallel dense and lexical retrieval with cross-encoder reranking and strict grounding checks.
+VOXARA.AI is a voice-first multilingual retrieval-augmented generation (RAG) engine built around a clear goal: ask naturally by voice or text, and receive fast, source-backed answers without hallucination. Supporting English, Hindi, Marathi, and code-mixed speech (such as Hinglish and Marathi-English), it pairs Indian-accent speech recognition with adaptive hybrid retrieval, reranking, and strict grounding guardrails.
 
-## Architecture & Pipeline
+The system transcribes audio, classifies the query, retrieves relevant passages across multiple chunking strategies, and returns a concise answer alongside retrieved source citations and a per-stage latency waterfall.
 
-- **Voice Ingestion Gateway:** Captures audio via the Web Audio API and transcribes multilingual and code-mixed speech using Sarvam AI (`saaras:v2`).
-- **Query Understanding & Routing:** Detects language and code-mixing, filters prompt-injection attempts, and selects an adaptive retrieval strategy.
-- **Parallel Hybrid Retrieval:** Runs Qdrant multi-index dense vector search alongside an in-memory Indic BM25 lexical index concurrently via `asyncio.gather`.
-- **Fusion & Reranking:** Merges candidates with Reciprocal Rank Fusion (RRF), refines context with a FlashRank cross-encoder reranker, and enforces a confidence gate for safe refusal when evidence is insufficient.
+## Why I built it
 
-## Tech Stack
+Most voice AI demos either send raw transcripts straight to an LLM—leading to hallucinations—or rely on naive single-strategy retrieval that struggles with multilingual and code-mixed queries. I wanted to build an end-to-end system that treats voice, retrieval quality, safety guardrails, and observability as first-class parts of the product.
 
-- **Frontend:** React 18, Vite, Tailwind CSS
-- **Backend & AI:** FastAPI, Python, Qdrant, Google Gemini, Sarvam AI, FlashRank, BM25
+Building VOXARA.AI brought speech recognition, multi-strategy indexing, and real-time UI telemetry together so users can both get an answer and inspect how fast and why the system produced it.
+
+## Core features
+
+- **Voice and text input**: record directly from the browser microphone, upload pre-recorded audio, or type questions with one-click sample evaluation prompts.
+- **Multilingual and code-mixed speech recognition**: transcribe English, Hindi, Marathi, and code-mixed speech using Sarvam AI.
+- **Four offline chunking strategies**: index documents with Sentence, Sliding-Window, Semantic, and Hierarchical chunking so different question types hit the right granularity.
+- **Adaptive query routing**: classify query intent and language in microseconds to dynamically weight dense vector search against BM25 lexical search.
+- **Hybrid retrieval and reranking**: combine Qdrant dense search and Indic-aware BM25 via Reciprocal Rank Fusion, followed by FlashRank cross-encoder reranking.
+- **Zero-hallucination guardrails**: filter prompt-injection attempts, isolate untrusted context, verify lexical grounding, and refuse out-of-domain queries while guiding users toward available knowledge base topics.
+- **Live pipeline and latency waterfall**: inspect every stage of execution—speech-to-text, vector search, BM25, fusion, reranking, and generation—with millisecond timing and source badges.
+- **Built-in analytics and documentation**: view latency percentiles, recall metrics, MRR, architecture diagrams, and model configuration directly in the web app.
+
+## How it works
+
+1. **Capture the question.** A user speaks into the browser microphone or types a question.
+2. **Transcribe speech.** FastAPI sends audio to Sarvam AI and receives the transcript and detected language.
+3. **Sanitize and route.** The prompt-injection filter cleans the input, and the query analyzer selects the best retrieval weights and chunk strategy.
+4. **Retrieve evidence in parallel.** The orchestrator runs Qdrant vector search and in-memory Indic BM25 search concurrently.
+5. **Fuse and rerank.** Reciprocal Rank Fusion merges candidates, and FlashRank reranks the top passages.
+6. **Verify confidence and generate.** If retrieval confidence passes the threshold gate, Google Gemini generates a concise grounded answer (or extractive mode returns a sub-200ms dataset answer). If confidence is too low, the guardrail refuses and suggests valid knowledge base topics.
+7. **Return answer and telemetry.** FastAPI returns the answer, citations, confidence score, and per-stage latency breakdown to the React client.
+
+## Use cases
+
+- **Multilingual voice Q&A**: Ask factual or conceptual questions naturally in English, Hindi, Marathi, or Hinglish without typing.
+- **Strict, grounded knowledge lookup**: Query a curated knowledge base with confidence gating that refuses out-of-scope questions instead of inventing answers.
+- **RAG latency and pipeline inspection**: Use the Live Stream waterfall and Analytics dashboard to inspect how chunking strategies, fusion weights, and reranking affect retrieval quality and speed.
+
+## Tech stack
+
+- **React, TypeScript, Vite, and Tailwind CSS**: Frontend single-page application, dashboard UI, live audio visualizer, and latency charts.
+- **Python, FastAPI, Uvicorn, and Pydantic**: Async API server, request validation, CORS handling, and RAG orchestration.
+- **Sarvam AI**: Multilingual speech-to-text for English and Indian languages.
+- **Google Gemini**: Grounded answer generation inside strict context boundaries.
+- **Qdrant and FastEmbed**: Embedded vector database and lightweight ONNX embeddings.
+- **BM25**: In-memory Indic-tokenized lexical search across four chunking indices.
+- **FlashRank**: Fast cross-encoder reranking with a lightweight heuristic fallback for memory-constrained cloud environments.
+- **Vercel and Render**: Frontend hosted on Vercel and FastAPI backend hosted on Render, with Docker support for self-hosting.
+- **pytest**: Automated backend unit tests for chunking, retrieval, guardrails, and orchestration.
+
+## Engineering challenges
+
+- **Fitting ML retrieval into a 512 MB free-tier server**: Loading multiple ONNX models simultaneously exceeded Render's 512 MB RAM limit. Adding an automatic low-memory mode—pairing Indic BM25 with aligned stopword filtering and a content-overlap heuristic reranker—cut memory usage to around 211 MB while keeping retrieval accurate.
+- **Preventing false positives on out-of-domain queries**: Normalized BM25 scores always assign a top score to the highest-ranking document even for unrelated questions. Combining stopword-filtered BM25 queries with non-stopword overlap scoring and a calibrated confidence gate ensures out-of-domain queries are cleanly refused.
+- **Separating heavy Python inference from static hosting**: Deploying the full Python ML stack inside serverless functions exceeded bundle size limits. Splitting the deployment—serving the Vite/React frontend from Vercel and the FastAPI engine from Render—resolved bundle limits cleanly.
+
+## Performance and evaluation
+
+VOXARA.AI tracks stage-level timing on every live request and includes a 300+ query multilingual evaluation benchmark measuring:
+
+- **Median Latency (P50)**: 117.23 ms (under the 200 ms target)
+- **Recall @ 1 / @ 3 / @ 5**: 71.43% / 89.29% / 89.29%
+- **Mean Reciprocal Rank (MRR)**: 0.804
+- **Grounded Answer Rate**: 96.67%
+- **Refusal Precision (Off-Topic / Injection)**: 100.0%
+
+Tradeoffs remain: running in low-memory mode on free-tier hosting trades dense vector and cross-encoder reranking for a smaller memory footprint, and free-tier backend instances experience cold starts after idle periods.
+
+## Improvements I want to make
+
+- **Dynamic document upload UI**: Let users upload their own PDFs or text files directly from the dashboard and index them on the fly.
+- **Streaming responses and TTS playback**: Stream tokens in real time and add Text-to-Speech playback so answers are spoken back automatically.
+- **Managed vector database option**: Support Qdrant Cloud in production so full dense semantic search runs without hitting 512 MB RAM limits.
+- **Persistent conversation history**: Add optional session storage so users can revisit past voice queries and cited sources.
+
+## What I learned
+
+Building a voice-enabled RAG engine is about balancing latency, accuracy, and infrastructure constraints across the entire pipeline—from audio capture and stopword tokenization to confidence thresholds and memory budgets. Even small mismatches between indexing and query tokenization or between local and cloud memory limits can completely change system behavior.
+
+[Try VOXARA.AI](https://voxara-ai.vercel.app) · [Explore the source code](https://github.com/sainishanth-m/voxara.ai)

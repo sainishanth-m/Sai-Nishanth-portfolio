@@ -44,8 +44,8 @@ export const projects: Project[] = [
     title: "VOXARA.AI",
     date: "12.2024",
     description:
-      "A voice-first multilingual adaptive RAG engine for English, Hindi, Marathi, and code-mixed speech with parallel hybrid retrieval, cross-encoder reranking, and strict grounding verification.",
-    tech: ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "Google Gemini", "BM25"],
+      "A voice-enabled multilingual adaptive RAG engine that turns spoken and typed questions into cited, grounded answers.",
+    tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "BM25", "Sarvam AI", "Google Gemini", "FlashRank"],
     href: "https://github.com/sainishanth-m/voxara.ai",
     website: "https://voxara-ai.vercel.app/",
     featured: true,
