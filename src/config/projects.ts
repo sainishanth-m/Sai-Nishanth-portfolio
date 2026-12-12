@@ -40,6 +40,19 @@ export const projects: Project[] = [
     gradient: "from-red-500/25 via-rose-500/15 to-pink-500/25",
   },
   {
+    slug: "voxara-ai",
+    title: "VOXARA.AI",
+    date: "12.2024",
+    description:
+      "A voice-first multilingual adaptive RAG engine for English, Hindi, Marathi, and code-mixed speech with parallel hybrid retrieval, cross-encoder reranking, and strict grounding verification.",
+    tech: ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "Google Gemini", "BM25"],
+    href: "https://github.com/sainishanth-m/voxara.ai",
+    website: "https://voxara-ai.vercel.app/",
+    featured: true,
+    cover: "/assets/projects/voxara-ai.png",
+    gradient: "from-indigo-500/25 via-sky-500/15 to-cyan-500/25",
+  },
+  {
     slug: "resume-checker",
     title: "Resume Checker (AI Automation)",
     date: "11.2024",

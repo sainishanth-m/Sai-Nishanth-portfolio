@@ -1,0 +1,23 @@
+---
+title: "VOXARA.AI"
+description: "A voice-first multilingual adaptive RAG engine for English, Hindi, Marathi, and code-mixed speech with parallel hybrid retrieval, cross-encoder reranking, and strict grounding verification."
+date: "12.2024"
+tech: ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Qdrant", "Google Gemini", "BM25"]
+cover: "/assets/projects/voxara-ai.png"
+---
+
+## Overview
+
+**VOXARA.AI** is a voice-first multilingual adaptive Retrieval-Augmented Generation (RAG) engine built for English, Hindi, Marathi, and code-mixed speech (such as Hinglish and Marathi-English). It decouples offline ingestion from low-latency online query routing, combining parallel dense and lexical retrieval with cross-encoder reranking and strict grounding checks.
+
+## Architecture & Pipeline
+
+- **Voice Ingestion Gateway:** Captures audio via the Web Audio API and transcribes multilingual and code-mixed speech using Sarvam AI (`saaras:v2`).
+- **Query Understanding & Routing:** Detects language and code-mixing, filters prompt-injection attempts, and selects an adaptive retrieval strategy.
+- **Parallel Hybrid Retrieval:** Runs Qdrant multi-index dense vector search alongside an in-memory Indic BM25 lexical index concurrently via `asyncio.gather`.
+- **Fusion & Reranking:** Merges candidates with Reciprocal Rank Fusion (RRF), refines context with a FlashRank cross-encoder reranker, and enforces a confidence gate for safe refusal when evidence is insufficient.
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite, Tailwind CSS
+- **Backend & AI:** FastAPI, Python, Qdrant, Google Gemini, Sarvam AI, FlashRank, BM25

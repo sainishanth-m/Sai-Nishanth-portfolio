@@ -57,7 +57,7 @@ export default function ResumePage() {
             src={resumeConfig.embedUrl}
             title={`${siteConfig.name} resume`}
             allow="autoplay"
-            className="h-[75vh] w-full border-0 bg-muted sm:h-[85vh]"
+            className="aspect-[8.5/11.5] w-full border-0 bg-muted sm:aspect-auto sm:h-[85vh]"
           />
         </LiquidGlassCard>
       </Container>

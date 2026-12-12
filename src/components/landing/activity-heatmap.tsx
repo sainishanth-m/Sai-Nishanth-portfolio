@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/container";
+import { ActivityGrid } from "@/components/landing/activity-grid";
 import { LinkPreview } from "@/components/link-preview";
 import { SectionHeading } from "@/components/section-heading";
 import { groupContributionsByWeek, type ContributionDay } from "@/lib/github";
 import { cn } from "@/lib/utils";
 
 const CELL = 13;
-const GAP = 4;
-const WEEK_STEP = CELL + GAP;
 
 const levelColors = [
   "bg-foreground/[0.06] dark:bg-foreground/[0.08]",
@@ -72,55 +71,16 @@ export function ActivityHeatmap({
 }: ActivityHeatmapProps) {
   const weeks = groupContributionsByWeek(contributions);
   const monthLabels = getMonthLabels(weeks);
-  const gridWidth = weeks.length * WEEK_STEP;
 
   return (
     <Container>
       <SectionHeading title={title} uppercase />
       <div className="animate-in-up-on-view">
-        <div className="overflow-x-auto pb-1">
-          <div style={{ minWidth: `${gridWidth}px` }}>
-            <div className="relative mb-3 h-4 text-[11px] font-medium tracking-wider text-secondary">
-              {monthLabels.map(({ month, weekIndex }) => (
-                <span
-                  key={`${month}-${weekIndex}`}
-                  className="absolute whitespace-nowrap"
-                  style={{ left: `${weekIndex * WEEK_STEP}px` }}
-                >
-                  {month}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex" style={{ gap: `${GAP}px` }}>
-              {weeks.map((week, weekIndex) => (
-                <div
-                  key={weekIndex}
-                  className="flex flex-col"
-                  style={{ gap: `${GAP}px` }}
-                >
-                  {week.map((day, dayIndex) => (
-                    <div
-                      key={`${weekIndex}-${dayIndex}`}
-                      title={
-                        day.date
-                          ? `${day.count} ${unitLabel} on ${day.date}`
-                          : undefined
-                      }
-                      className={cn(
-                        "rounded-[3px]",
-                        day.level < 0
-                          ? "bg-transparent"
-                          : levelColors[day.level] ?? levelColors[0],
-                      )}
-                      style={{ width: CELL, height: CELL }}
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ActivityGrid
+          weeks={weeks}
+          monthLabels={monthLabels}
+          unitLabel={unitLabel}
+        />
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-medium tracking-wider text-secondary">
           <p className="uppercase">{summary}</p>

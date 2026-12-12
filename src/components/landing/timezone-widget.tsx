@@ -61,8 +61,6 @@ export function TimezoneWidget({ className }: { className?: string }) {
       {sameTime ? (
         <p className="min-w-0 leading-tight">
           <span className="font-semibold text-foreground">{myTime}</span>
-          <span className="mx-1">·</span>
-          same time
         </p>
       ) : (
         <div className="space-y-1 leading-tight">

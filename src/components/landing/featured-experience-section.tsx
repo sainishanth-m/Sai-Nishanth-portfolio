@@ -26,7 +26,7 @@ function experienceToFeatured(item: ExperienceItem): FeaturedItem {
     period: item.periodLong,
     location: item.locationLong.trim(),
     image: item.image ?? "/assets/companies/qubentra-technologies.png",
-    details: item.details ?? [],
+    details: (item.details ?? []).slice(0, 2),
     tech: item.tech ?? [],
     href: "/work",
   };
