@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "An open-source Deep Reinforcement Learning research workspace that turns raw Atari 2600 pixel streams into an autonomous, playable Pong agent with live telemetry and empirical training analytics.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts", "FastAPI", "Python", "PyTorch", "Gymnasium"],
     href: "https://github.com/sainishanth-m/PongRL",
-    website: "https://pong-rl-szoy.vercel.app/",
+    website: "https://pongrl-pro.vercel.app/",
     featured: true,
     cover: "/assets/projects/pongrl-pro.png",
     gradient: "from-sky-500/20 via-cyan-500/15 to-blue-500/20",
