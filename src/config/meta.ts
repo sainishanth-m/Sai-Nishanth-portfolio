@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "AI engineer and full-stack developer building RAG systems, LLM apps, and real-world products. Passionate about integrating AI into full-stack applications to solve real-world problems.",
   url:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sainishanth.online",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://sainishanth.is-a.dev",
   githubUsername: "sainishanth-m",
   leetcodeUsername: "sainishanth_m",
   twitterHandle: "@sainishanth",
